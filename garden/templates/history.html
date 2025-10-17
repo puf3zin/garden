@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2em;
+    }
+    .history-table th, .history-table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    .history-table th {
+        background-color: #f2f2f2;
+    }
+</style>
+
+<h1>Histórico de Atividades</h1>
+
+<table class="history-table">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Duração</th>
+            <th>Categoria</th>
+            <th>Atividade</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+            <tr>
+                <td>{{ log.start_time.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>{{ log.duration_minutes }} min</td>
+                <td>{{ log.category.name }}</td>
+                <td>{{ log.activity_type.name }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center;">Nenhuma atividade registrada ainda. Vá para o timer e complete uma sessão!</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

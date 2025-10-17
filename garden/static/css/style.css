@@ -1,0 +1,202 @@
+/* garden/static/css/style.css */
+
+/* 1. Paleta de Cores e Tipografia */
+:root {
+    --bg-color: #F7F5F2;
+    --text-color: #3D2C24;
+    --primary-green: #4A6741;
+    --secondary-green: #A2B59D;
+    --accent-blue: #85A4C3;
+    --border-color: #e0e0e0;
+    --font-headings: 'Nunito', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* 2. Estilos Globais */
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headings);
+    color: var(--primary-green);
+    font-weight: 900;
+}
+a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 700;
+}
+a:hover { text-decoration: underline; }
+
+/* 3. Componentes */
+nav {
+    background-color: white;
+    padding: 1em 2em;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.container {
+    max-width: 800px;
+    margin: 2em auto;
+    padding: 0 2em;
+}
+button, .btn {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--primary-green);
+    background-color: var(--primary-green);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+button:hover, .btn:hover {
+    background-color: #3e5636;
+    border-color: #3e5636;
+}
+button:disabled, .btn:disabled {
+    background-color: var(--secondary-green);
+    border-color: var(--secondary-green);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.card {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5em;
+    margin-bottom: 1.5em;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.progress-bar-container {
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    height: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-green);
+    border-radius: 10px;
+}
+
+/* 4. Componentes Específicos */
+
+/* <<<====== MUDANÇA #1 AQUI ======>>> */
+.timer-container {
+    text-align: center;
+    /* Transforma o container em uma coluna flexível */
+    display: flex;
+    flex-direction: column;
+    /* Alinha os itens (como o slider) no centro horizontal */
+    align-items: center; 
+    /* Garante que o container tenha altura suficiente para centralizar verticalmente */
+    min-height: 80vh; 
+    transition: all 0.5s ease-in-out;
+}
+
+#timer-display {
+    font-size: 6rem;
+    font-weight: bold;
+    margin: 20px 0;
+    transition: transform 0.5s ease-in-out, margin 0.5s ease-in-out;
+}
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 1.5em;
+}
+.timer-container .slider {
+    margin: 25px 0; /* Apenas margem vertical, o 'align-items' já centraliza */
+    display: block;
+    width: 80%;
+}
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--primary-green) var(--slider-progress, 0%), var(--border-color) var(--slider-progress, 0%));
+    outline: none;
+    border-radius: 5px;
+}
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: var(--primary-green);
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid var(--bg-color);
+    box-shadow: 0 0 2px rgba(0,0,0,0.2);
+}
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--primary-green);
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid var(--bg-color);
+    box-shadow: 0 0 2px rgba(0,0,0,0.2);
+}
+
+/* 5. Estilos para o Estado de Foco */
+.mode-selector, #focus-settings, .timer-container .slider {
+    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out, max-height 0.5s ease-in-out;
+}
+body.focus-mode-active .mode-selector,
+body.focus-mode-active #focus-settings,
+body.focus-mode-active .timer-container .slider {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    max-height: 0; /* Colapsa a altura do elemento */
+}
+.controls #start-btn {
+    transition: all 0.5s ease-in-out;
+}
+body.focus-mode-active .controls #start-btn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    width: 0;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* <<<====== MUDANÇA #2 AQUI ======>>> */
+body.focus-mode-active .timer-container {
+    /* Centraliza verticalmente o conteúdo restante (timer e botões) */
+    justify-content: center;
+}
+body.focus-mode-active #timer-display {
+    animation: pulse 2.5s infinite ease-in-out;
+    transform: scale(1.15);
+    /* Removemos as margens VH que causavam o problema */
+    margin-top: 0;
+    margin-bottom: 20px; /* Apenas uma pequena margem para separar dos botões */
+}

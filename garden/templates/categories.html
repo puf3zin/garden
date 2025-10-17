@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Gerenciar Categorias</h1>
+
+    <h2>Categorias Atuais</h2>
+    <ul>
+        {% for category in categories %}
+            <li>
+                <span>
+                    <strong>{{ category.name }}</strong>
+                    <a href="{{ url_for('config.manage_activity_types', category_id=category.id) }}">
+                        Gerenciar Atividades
+                    </a>
+                </span>
+                <form method="POST" action="{{ url_for('config.delete_category', category_id=category.id) }}" style="margin: 0;">
+                    <button type="submit">Excluir</button>
+                </form>
+            </li>
+        {% else %}
+            <li>Nenhuma categoria encontrada. Adicione uma abaixo!</li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" action="{{ url_for('config.manage_categories') }}">
+        <h2>Adicionar Nova Categoria</h2>
+        <label for="name">Nome da Categoria:</label>
+        <input type="text" id="name" name="name" required>
+        <button type="submit">Adicionar Categoria</button>
+    </form>
+{% endblock %}

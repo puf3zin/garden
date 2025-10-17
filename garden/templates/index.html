@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Bem-vindo ao Garden!</h1>
+    <p>Sua aplicação para cultivar hábitos e rotinas.</p>
+    {% if not current_user.is_authenticated %}
+    <p>
+        <a href="{{ url_for('auth.login') }}">Faça seu login</a> ou 
+        <a href="{{ url_for('auth.register') }}">crie uma conta</a> para começar.
+    </p>
+    {% endif %}
+{% endblock %}

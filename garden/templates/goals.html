@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .goals-container { display: flex; gap: 4em; }
+    .form-section, .list-section { flex: 1; }
+    .form-section form p { margin-bottom: 1em; }
+    .list-table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+    .list-table th, .list-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    .list-table th { background-color: #f2f2f2; }
+</style>
+
+<h1>Gerenciar Metas</h1>
+
+<div class="goals-container">
+    <div class="form-section">
+        <h2>Criar Nova Meta</h2>
+        <form method="POST" action="{{ url_for('config.goals') }}">
+            <p>
+                <label for="period">Período:</label><br>
+                <select id="period" name="period" required>
+                    {% for period in goal_periods %}
+                        <option value="{{ period.name }}">{{ period.value }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>
+                <label for="target_hours">Meta de Horas:</label><br>
+                <input type="number" id="target_hours" name="target_hours" min="1" required>
+            </p>
+            <p>
+                <label for="category_id">Categoria:</label><br>
+                <select id="category-select" name="category_id" required>
+                    <option value="" disabled selected>-- Escolha uma Categoria --</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>
+                <label for="activity_type_id">Atividade Específica (opcional):</label><br>
+                <select id="activity-select" name="activity_type_id">
+                    <option value="">-- Todas da Categoria --</option>
+                </select>
+            </p>
+            <button type="submit">Criar Meta</button>
+        </form>
+    </div>
+
+    <div class="list-section card">
+        <h2>Metas Atuais</h2>
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>Período</th>
+                    <th>Meta</th>
+                    <th>Escopo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for goal in goals %}
+                <tr>
+                    <td>{{ goal.period.value }}</td>
+                    <td>{{ goal.target_hours }} horas</td>
+                    <td>
+                        {% if goal.activity_type %}
+                            {{ goal.activity_type.name }} (em {{ goal.category.name }})
+                        {% else %}
+                            {{ goal.category.name }} (Geral)
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('config.delete_goal', goal_id=goal.id) }}" style="margin:0;">
+                            <button type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" style="text-align: center;">Nenhuma meta criada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const categoriesData = {{ categories_json|tojson }};
+    const categorySelect = document.getElementById('category-select');
+    const activitySelect = document.getElementById('activity-select');
+
+    categorySelect.addEventListener('change', () => {
+        const selectedCategoryId = categorySelect.value;
+        const selectedCategory = categoriesData.find(cat => cat.id == selectedCategoryId);
+        
+        activitySelect.innerHTML = '<option value="">-- Todas da Categoria --</option>'; // Opção padrão
+
+        if (selectedCategory) {
+            selectedCategory.activity_types.forEach(activity => {
+                const option = document.createElement('option');
+                option.value = activity.id;
+                option.textContent = activity.name;
+                activitySelect.appendChild(option);
+            });
+        }
+    });
+</script>
+{% endblock %}

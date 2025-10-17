@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <title>{{ title or 'Garden' }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2em; }
+        nav { background-color: #f8f8f8; padding: 1em; border-bottom: 1px solid #ddd; }
+        nav a { margin-right: 1em; text-decoration: none; color: #333; }
+        .alert { padding: 1em; margin: 1em 0; border-radius: 5px; }
+        .alert-success { background-color: #d4edda; color: #155724; }
+        .alert-error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('main.timer') }}">Timer</a>
+        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('config.manage_categories') }}">Minhas Categorias</a>
+            <a href="{{ url_for('main.history') }}">Histórico</a>
+            <a href="{{ url_for('config.goals') }}">Metas</a>
+            <a href="{{ url_for('auth.logout') }}">Sair</a>
+        {% else %}
+        {% endif %}
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

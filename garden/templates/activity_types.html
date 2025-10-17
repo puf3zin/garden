@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <p><a href="{{ url_for('config.manage_categories') }}">&larr; Voltar para Todas as Categorias</a></p>
+
+    <h1>Gerenciar Tipos de Atividade para "<strong>{{ category.name }}</strong>"</h1>
+
+    <h2>Tipos de Atividade Atuais</h2>
+    <ul>
+        {% for activity in category.activity_types %}
+            <li>
+                <span>{{ activity.name }}</span>
+                <form method="POST" action="{{ url_for('config.delete_activity_type', activity_type_id=activity.id) }}" style="margin: 0;">
+                    <button type="submit">Excluir</button>
+                </form>
+            </li>
+        {% else %}
+            <li>Nenhum tipo de atividade encontrado para esta categoria.</li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" action="{{ url_for('config.manage_activity_types', category_id=category.id) }}">
+        <h2>Adicionar Novo Tipo de Atividade</h2>
+        <label for="name">Nome do Tipo de Atividade:</label>
+        <input type="text" id="name" name="name" required>
+        <button type="submit">Adicionar</button>
+    </form>
+{% endblock %}

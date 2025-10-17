@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .timer-container { text-align: center; margin-top: 30px; }
+    #timer-display { font-size: 6rem; font-weight: bold; margin: 20px 0; }
+    .controls button, .session-setup select, .session-setup input, .mode-selector button { font-size: 1.2rem; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
+    .session-setup, .duration-setup { margin-bottom: 20px; }
+    .mode-selector button.active { background-color: #007bff; color: white; border-color: #007bff; }
+    #duration-input { width: 80px; text-align: center; }
+</style>
+
+<div class="timer-container card" 
+    data-categories='{{ categories_json|tojson|safe }}' 
+    data-sound-url="{{ url_for('static', filename='sounds/notification.mp3') }}">
+    
+    <div class="mode-selector card">
+        <button id="mode-focus" class="active">Foco</button>
+        <button id="mode-short-break">Pausa Curta</button>
+        <button id="mode-long-break">Pausa Longa</button>
+    </div>
+
+    <div id="timer-display">25:00</div>
+
+    <input type="range" id="duration-slider" min="5" max="120" value="25" class="slider">
+
+    <div id="focus-settings">
+        <div class="session-setup card">
+            <select id="category-select" required>
+                <option value="" disabled selected>-- Escolha uma Categoria --</option>
+                {% for category in categories_json %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <select id="activity-select" required disabled>
+                <option value="" disabled selected>-- Escolha uma Atividade --</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="main-control-btn" disabled>Começar</button>
+        <button id="reset-btn" disabled>Resetar</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+{% endblock %}

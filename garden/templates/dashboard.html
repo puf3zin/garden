@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .goal-card {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1.5em;
+        margin-bottom: 1.5em;
+    }
+    .goal-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin: 0;
+    }
+    .goal-scope {
+        color: #555;
+        margin-bottom: 1em;
+    }
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5em;
+    }
+    .progress-bar-container {
+        width: 100%;
+        background-color: #e0e0e0;
+        border-radius: 10px;
+        height: 20px;
+        overflow: hidden;
+    }
+    .progress-bar {
+        height: 100%;
+        background-color: #4CAF50; /* Verde */
+        border-radius: 10px;
+        text-align: center;
+        color: white;
+        line-height: 20px;
+    }
+</style>
+
+<h1>Dashboard de Progresso</h1>
+
+{% if progress_data %}
+    {% for item in progress_data %}
+        <div class="goal-card card">
+            <p class="goal-title">Meta {{ item.goal.period.value }}: {{ item.goal.target_hours }} horas</p>
+            <p class="goal-scope">
+                <strong>Escopo:</strong>
+                {% if item.goal.activity_type %}
+                    {{ item.goal.activity_type.name }} (em {{ item.goal.category.name }})
+                {% else %}
+                    {{ item.goal.category.name }} (Geral)
+                {% endif %}
+            </p>
+            <div class="progress-info">
+                <span>Progresso: {{ "%.1f"|format(item.logged_hours) }} / {{ item.goal.target_hours }}h</span>
+                <span>{{ "%.0f"|format(item.progress_percentage) }}%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: {{ item.progress_percentage }}%;">
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Você ainda não tem nenhuma meta definida.</p>
+    <p><a href="{{ url_for('config.goals') }}">Clique aqui para criar sua primeira meta!</a></p>
+{% endif %}
+
+{% endblock %}
